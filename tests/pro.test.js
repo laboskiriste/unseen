@@ -13,7 +13,7 @@ const BENEFIT = '88642029-aeb9-4cdf-bbeb-4ef18c5a7ab7';
 let requests = [];
 let reply = () => ({ status: 500 });
 async function fetch(url, opts) {
-  requests.push({ url, body: JSON.parse(opts.body) });
+  requests.push({ url, body: JSON.parse(opts.body), headers: opts.headers });
   const r = reply(url);
   if (r === 'offline') throw new TypeError('Failed to fetch');
   return { status: r.status, redirected: Boolean(r.redirected), json: async () => r.data };
@@ -212,4 +212,11 @@ test('a 200 that is not a license reply is reported as such, and kept like offli
   await assert.rejects(PRO.activate('UNSEEN-X', { store }), LICENSE.UnexpectedReplyError);
   await assert.rejects(PRO.activate('UNSEEN-X', { store }), LICENSE.OfflineError, 'still handled like offline');
   assert.deepEqual(store.data.pro, {});
+});
+
+test('every Polar request pins the API version, so Polar\'s default change cannot break it', async () => {
+  reply = () => ({ status: 200, data: { id: 'act-1', license_key: granted() } });
+  await PRO.activate('UNSEEN-ABCD-1234', { store: fakeStore(), now: T0 });
+  assert.ok(requests.length > 0);
+  for (const r of requests) assert.equal(r.headers['polar-version'], '2026-10');
 });

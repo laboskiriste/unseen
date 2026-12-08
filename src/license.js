@@ -40,7 +40,7 @@ const LICENSE = (() => {
     try {
       res = await fetch(`${API}/${path}`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', 'polar-version': '2026-10' },
         body: JSON.stringify({ ...body, organization_id: ORGANIZATION_ID }),
         credentials: 'omit',
         signal: AbortSignal.timeout(15000),
