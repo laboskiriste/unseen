@@ -11,7 +11,8 @@ const ROOT = new URL('../', import.meta.url);
 const SITE = 'https://unseen.tinyward.org';
 const CHROME = 'https://chromewebstore.google.com/detail/unseen-email-tracker-bloc/fibpgcjlnnookmhclhpmhmajileledhd';
 const FIREFOX = 'https://addons.mozilla.org/firefox/addon/unseen-email-tracker-blocker/';
-const CHECKED = 'November 14, 2026';
+const CHECKED = 'December 9, 2026';
+const LASTMOD = '2026-12-09';
 
 const source = readFileSync(new URL('src/trackers-data.js', ROOT), 'utf8');
 const context = {};
@@ -66,6 +67,86 @@ const TOOLS = [
     slug: 'sendgrid', title: 'SendGrid open tracking', names: ['SendGrid'],
     who: 'SendGrid sends email for many apps and online shops, from receipts to newsletters. Senders can turn on open tracking, which adds a pixel to each message.',
     sees: 'whether and when you opened the message',
+  },
+  {
+    slug: 'gmass', title: 'GMass', names: ['Gmass'],
+    who: 'GMass is a Gmail extension for mass emails and mail merge. Senders who use it can turn on open tracking for a campaign.',
+    sees: 'whether and when each recipient opened the email',
+  },
+  {
+    slug: 'outreach', title: 'Outreach', names: ['Outreach.io'],
+    who: 'Outreach is a sales engagement platform. Salespeople use it to send sequences of emails and to see how recipients respond.',
+    sees: 'when you open the email and how often',
+  },
+  {
+    slug: 'salesloft', title: 'Salesloft', names: ['SalesLoft'],
+    who: 'Salesloft is a sales engagement platform. Its users send emails from Gmail or Outlook and see which ones were opened.',
+    sees: 'when you open the email and how many times',
+  },
+  {
+    slug: 'superhuman', title: 'Superhuman read receipts', names: ['Super Human'],
+    who: 'Superhuman is a paid email client. Its read statuses add a tracking pixel to emails its users send, so they can see when you open them.',
+    sees: 'when you open the email and how many times',
+  },
+  {
+    slug: 'constant-contact', title: 'Constant Contact', names: ['Constant Contact', 'ConstantContact'],
+    who: 'Constant Contact is a newsletter and email marketing service used by small businesses, clubs and non-profits.',
+    sees: 'which subscribers opened each campaign',
+  },
+  {
+    slug: 'convertkit', title: 'ConvertKit', names: ['ConvertKit'],
+    who: 'ConvertKit is an email service for creators and newsletter writers.',
+    sees: 'which subscribers opened each email, used for open rates and subscriber segments',
+  },
+  {
+    slug: 'activecampaign', title: 'ActiveCampaign', names: ['ActiveCampaign'],
+    who: 'ActiveCampaign is a marketing automation platform that sends newsletters and automated follow-up emails.',
+    sees: 'whether and when you opened the email, which can trigger the next automated message',
+  },
+  {
+    slug: 'klaviyo', title: 'Klaviyo', names: ['Klaviyo'],
+    who: 'Klaviyo is an email and SMS platform used by many online shops for promotions, receipts and cart reminders.',
+    sees: 'whether you opened the email, used to measure campaigns and sort customers into groups',
+  },
+  {
+    slug: 'substack', title: 'Substack', names: ['Substack'],
+    who: 'Substack is a newsletter platform. Writers who send paid or free newsletters through it can see how their emails perform.',
+    sees: 'whether subscribers opened an email',
+  },
+  {
+    slug: 'mailgun', title: 'Mailgun', names: ['MailGun'],
+    who: 'Mailgun is an email delivery service that apps and websites use to send email. Senders can turn on open tracking, which adds a pixel to each message.',
+    sees: 'whether and when you opened the message',
+  },
+  {
+    slug: 'brevo', title: 'Brevo (Sendinblue)', names: ['SendInBlue'],
+    who: 'Brevo, formerly Sendinblue, is an email marketing and transactional email service.',
+    sees: 'which recipients opened an email and when',
+  },
+  {
+    slug: 'intercom', title: 'Intercom', names: ['Intercom'],
+    who: 'Intercom is a customer messaging platform. Companies use it to send product updates and support emails.',
+    sees: 'whether you opened the message',
+  },
+  {
+    slug: 'marketo', title: 'Marketo', names: ['Marketo'],
+    who: 'Marketo is a marketing automation platform from Adobe, used mostly by larger companies to run email campaigns.',
+    sees: 'when you open the email, tied to your profile in the sender\'s system',
+  },
+  {
+    slug: 'aweber', title: 'AWeber', names: ['AWeber'],
+    who: 'AWeber is an email marketing service used by small businesses and bloggers.',
+    sees: 'which subscribers opened each message',
+  },
+  {
+    slug: 'getresponse', title: 'GetResponse', names: ['GetResponse'],
+    who: 'GetResponse is an email marketing and automation service.',
+    sees: 'which subscribers opened each message and when',
+  },
+  {
+    slug: 'polymail', title: 'Polymail', names: ['Polymail.io'],
+    who: 'Polymail is an email client with read tracking for sales and outreach emails.',
+    sees: 'when you open the email and how many times',
   },
 ];
 
@@ -179,3 +260,14 @@ ${rows}
 }));
 
 console.log(`docs: ${TOOLS.length} guides, ${companies.size} companies, ${LIST.length} patterns`);
+
+// Keep the sitemap's guide entries in step with TOOLS.
+{
+  const path = new URL('docs/sitemap.xml', ROOT);
+  const xml = readFileSync(path, 'utf8');
+  const kept = xml.split('\n').filter((l) => !l.includes('/block/'));
+  const guides = TOOLS.map((t) => `  <url><loc>${SITE}/block/${t.slug}/</loc><lastmod>${LASTMOD}</lastmod></url>`);
+  const end = kept.findIndex((l) => l.includes('</urlset>'));
+  kept.splice(end, 0, ...guides);
+  writeFileSync(path, kept.join('\n'));
+}
