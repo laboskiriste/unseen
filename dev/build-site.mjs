@@ -148,6 +148,26 @@ const TOOLS = [
     who: 'Polymail is an email client with read tracking for sales and outreach emails.',
     sees: 'when you open the email and how many times',
   },
+  {
+    slug: 'pipedrive', title: 'Pipedrive email tracking', names: ['PipeDrive'],
+    who: 'Pipedrive is a sales CRM. When tracking is on, it adds a small, invisible pixel to emails its users send, either to every email by default or to single messages.',
+    sees: 'when you open the email, with an optional alert to the sender',
+  },
+  {
+    slug: 'postmark', title: 'Postmark open tracking', names: ['PostmarkApp'],
+    who: 'Postmark is an email delivery service that apps and websites use to send email. Senders can turn on open tracking, which adds an invisible 1x1 image to each tracked HTML email.',
+    sees: 'each time you open the email, and when available your location, operating system, browser and device',
+  },
+  {
+    slug: 'mandrill', title: 'Mandrill (Mailchimp Transactional)', names: ['MandrillApp'],
+    who: 'Mandrill, now Mailchimp Transactional, sends automated email for apps and websites. Its open tracking adds a 1-pixel image at the bottom of HTML emails.',
+    sees: 'whether you opened the email, and the location, email client and operating system used to open it',
+  },
+  {
+    slug: 'customer-io', title: 'Customer.io', names: ['Customer.io'],
+    who: 'Customer.io is a messaging platform that companies use to send automated emails. Its open tracking adds an invisible pixel to emails; senders can set it to need the recipient\'s consent first.',
+    sees: 'whether you opened the email',
+  },
 ];
 
 for (const tool of TOOLS) {
