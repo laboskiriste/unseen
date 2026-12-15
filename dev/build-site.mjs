@@ -168,6 +168,26 @@ const TOOLS = [
     who: 'Customer.io is a messaging platform that companies use to send automated emails. Its open tracking adds an invisible pixel to emails; senders can set it to need the recipient\'s consent first.',
     sees: 'whether you opened the email',
   },
+  {
+    slug: 'close', title: 'Close CRM email tracking', names: ['Close.io'],
+    who: 'Close is a CRM for sales teams. By default, it tracks the opens of every email its users send from within Close, using a tracking pixel.',
+    sees: 'which email address opened the email, when, and how many times',
+  },
+  {
+    slug: 'front', title: 'Front Seen receipts', names: ['FrontApp'],
+    who: 'Front is a customer service platform. Its Seen receipts put an invisible, one-pixel tracking image in outbound emails, so the sender can see whether you viewed the message.',
+    sees: 'whether and when you opened the message, with your name if you are one of up to 4 recipients saved as a contact',
+  },
+  {
+    slug: 'hunter', title: 'Hunter email tracking', names: ['Hunter.io'],
+    who: 'Hunter is a tool for finding email addresses and sending cold emails. When open tracking is on for a sequence, it adds a unique, invisible tracking pixel to every email in that sequence.',
+    sees: 'when and how many times you opened each email',
+  },
+  {
+    slug: 'yamm', title: 'Yet Another Mail Merge (YAMM)', names: ['Yamm'],
+    who: 'Yet Another Mail Merge (YAMM) sends personalized mass emails from Gmail and Google Sheets. It embeds a tiny, invisible tracking image, a single-pixel gif, in each message to record opens.',
+    sees: 'whether and when you opened the email, shown in the sender\'s spreadsheet',
+  },
 ];
 
 for (const tool of TOOLS) {
