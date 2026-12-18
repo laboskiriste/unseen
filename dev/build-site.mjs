@@ -188,6 +188,26 @@ const TOOLS = [
     who: 'Yet Another Mail Merge (YAMM) sends personalized mass emails from Gmail and Google Sheets. It embeds a tiny, invisible tracking image, a single-pixel gif, in each message to record opens.',
     sees: 'whether and when you opened the email, shown in the sender\'s spreadsheet',
   },
+  {
+    slug: 'amazon-ses', title: 'Amazon SES open tracking', names: ['Amazon SES'],
+    who: 'Amazon Simple Email Service (SES) is the email sending service of Amazon Web Services, used by apps and websites to send email. With open tracking set up, SES inserts a 1 pixel by 1 pixel transparent GIF image, with a unique reference for each email, at the bottom of the message.',
+    sees: 'exactly which message was opened and by whom, with each open counted separately',
+  },
+  {
+    slug: 'zendesk', title: 'Zendesk Sell email tracking', names: ['Zendesk'],
+    who: 'Zendesk Sell is the sales CRM from Zendesk. Emails that salespeople send from Sell are tracked automatically, and a Viewed icon in the lead, contact or deal\'s activity feed shows whether they were opened.',
+    sees: 'whether you opened the email and how many times',
+  },
+  {
+    slug: 'gem', title: 'Gem recruiting email tracking', names: ['Gem'],
+    who: 'Gem is a recruiting platform that recruiters use to email candidates. When "Open message tracking" is checked, Gem inserts a transparent pixel in outgoing emails, and opening the email notifies the recruiter.',
+    sees: 'that you opened the email',
+  },
+  {
+    slug: 'mailjet', title: 'Mailjet open tracking', names: ['MailJet'],
+    who: 'Mailjet, from Sinch, is an email marketing and delivery service. It tracks opens and clicks for senders\' campaign statistics; senders can ask recipients for consent to individual-level tracking, or turn on Anonymous Tracking so opens are not tied to individual contacts.',
+    sees: 'whether you opened the email and clicked its links, tied to you unless the sender uses Anonymous Tracking or you have declined tracking',
+  },
 ];
 
 for (const tool of TOOLS) {
