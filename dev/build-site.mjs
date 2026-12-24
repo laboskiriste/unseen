@@ -208,6 +208,26 @@ const TOOLS = [
     who: 'Mailjet, from Sinch, is an email marketing and delivery service. It tracks opens and clicks for senders\' campaign statistics; senders can ask recipients for consent to individual-level tracking, or turn on Anonymous Tracking so opens are not tied to individual contacts.',
     sees: 'whether you opened the email and clicked its links, tied to you unless the sender uses Anonymous Tracking or you have declined tracking',
   },
+  {
+    slug: 'mailbutler', title: 'Mailbutler email tracking', names: ['MailButler.io'],
+    who: 'Mailbutler is an add-on for Apple Mail, Gmail and Outlook. Senders who use it get real-time notifications as soon as a recipient opens their email or clicks a link.',
+    sees: 'whether and how many times you opened the email, when, where and on which device, and which links you clicked',
+  },
+  {
+    slug: 'mailspring', title: 'Mailspring read receipts', names: ['GetMailSpring'],
+    who: 'Mailspring is a desktop email app for Mac, Windows and Linux. Its Pro plan adds read receipts and link tracking, and notifies the sender the moment a message is opened or a link is clicked.',
+    sees: 'whether you opened the email and which links you clicked',
+  },
+  {
+    slug: 'contactmonkey', title: 'ContactMonkey email tracking', names: ['ContactMonkey'],
+    who: 'ContactMonkey is an internal communications tool that companies use to send email to their employees from Outlook and Gmail. Every email sent with it is tracked.',
+    sees: 'whether you opened the email, what you clicked, how long you read it, and your device and location',
+  },
+  {
+    slug: 'sendy', title: 'Sendy newsletter tracking', names: ['Sendy.co'],
+    who: 'Sendy is a self-hosted newsletter app that sends through Amazon SES. Its live reports show senders how each campaign performs as it happens.',
+    sees: 'opens, clicks and locations for each campaign',
+  },
 ];
 
 for (const tool of TOOLS) {
